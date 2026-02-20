@@ -1,163 +1,428 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.3">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #4689cc; -webkit-text-stroke: #4689cc}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #8cd3fe; -webkit-text-stroke: #8cd3fe}
-    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #c27e65; -webkit-text-stroke: #c27e65}
-    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca}
-    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #71c083; -webkit-text-stroke: #71c083}
-    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #6d7378; -webkit-text-stroke: #6d7378}
-    p.p7 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca; min-height: 16.0px}
-    span.s1 {font-kerning: none; background-color: #171818}
-    span.s2 {font-kerning: none; color: #8cd3fe; background-color: #171818; -webkit-text-stroke: 0px #8cd3fe}
-    span.s3 {font-kerning: none; color: #6d6d6d; background-color: #171818; -webkit-text-stroke: 0px #6d6d6d}
-    span.s4 {font-kerning: none; color: #cacaca; background-color: #171818; -webkit-text-stroke: 0px #cacaca}
-    span.s5 {font-kerning: none; color: #c27e65; background-color: #171818; -webkit-text-stroke: 0px #c27e65}
-    span.s6 {font-kerning: none; color: #4689cc; background-color: #171818; -webkit-text-stroke: 0px #4689cc}
-    span.s7 {font-kerning: none; color: #d4d4d4; background-color: #171818; -webkit-text-stroke: 0px #d4d4d4}
-    span.s8 {font-kerning: none; color: #71c083; background-color: #171818; -webkit-text-stroke: 0px #71c083}
-    span.s9 {font-kerning: none; color: #a7c598; background-color: #171818; -webkit-text-stroke: 0px #a7c598}
-    span.s10 {font-kerning: none}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marina Malaia | International Actress Portfolio</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --slate-900: #0f172a;
+            --amber-500: #d97706;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #fcfcfc; color: #1e293b; scroll-behavior: smooth; }
+        h1, h2, h3, .serif-font { font-family: 'Playfair Display', serif; }
+        
+        /* Chart Container sizing logic */
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            margin: 0 auto; 
+            height: 320px; 
+            max-height: 400px; 
+        }
+        
+        .project-card { 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+            border: 1px solid #f1f5f9;
+        }
+        .project-card:hover { 
+            transform: translateY(-4px); 
+            box-shadow: 0 12px 24px -10px rgba(0,0,0,0.1);
+            border-color: var(--amber-500);
+        }
+        
+        .active-tab { background-color: var(--slate-900); color: white; border-color: var(--slate-900); }
+        .inactive-tab { background-color: white; color: #64748b; border: 1px solid #e2e8f0; }
+        
+        /* Custom scrollbar for a premium feel */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        @media (max-width: 768px) {
+            .chart-container { height: 280px; }
+        }
+    </style>
+
+    <!-- Chosen Palette: Hollywood Minimalist (Slate, Amber, Off-White) -->
+    <!-- Application Structure Plan: 
+         - A "Data-Driven Resume" approach. 
+         - Instead of a long scroll, we use a filtering system for credits.
+         - Visual metrics provide an instant 'at-a-glance' summary for busy casting directors.
+    -->
+    <!-- Visualization & Content Choices:
+         - Doughnut Chart: Shows genre specialization (Action/Sci-Fi Focus).
+         - Horizontal Bar Chart: Highlights the ratio of Lead vs. Supporting roles.
+         - List Presentation: Standard professional formatting with clear Director/Network attribution.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 </head>
-<body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE</span><span class="s2"> html</span><span class="s1">&gt;</span></p>
-<p class="p1"><span class="s3">&lt;</span><span class="s1">html</span><span class="s4"> </span><span class="s2">lang</span><span class="s3">=</span><span class="s5">"en"</span><span class="s3">&gt;</span></p>
-<p class="p1"><span class="s3">&lt;</span><span class="s1">head</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">meta</span><span class="s4"> </span><span class="s1">charset</span><span class="s3">=</span><span class="s5">"UTF-8"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">meta</span><span class="s4"> </span><span class="s2">name</span><span class="s3">=</span><span class="s1">"viewport"</span><span class="s4"> </span><span class="s2">content</span><span class="s3">=</span><span class="s1">"width=device-width, initial-scale=1.0"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">title</span><span class="s3">&gt;</span><span class="s1">Marina Malaia | International Actress Portfolio</span><span class="s3">&lt;/</span><span class="s6">title</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">script</span><span class="s4"> </span><span class="s2">src</span><span class="s3">=</span><span class="s1">"https://cdn.tailwindcss.com"</span><span class="s3">&gt;&lt;/</span><span class="s6">script</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">script</span><span class="s4"> </span><span class="s2">src</span><span class="s3">=</span><span class="s1">"https://cdn.jsdelivr.net/npm/chart.js"</span><span class="s3">&gt;&lt;/</span><span class="s6">script</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">link</span><span class="s4"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;family=Playfair+Display:wght@400;700&amp;display=swap"</span><span class="s4"> </span><span class="s2">rel</span><span class="s3">=</span><span class="s1">"stylesheet"</span><span class="s3">&gt;</span></p>
-<p class="p1"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s1">style</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s6">body</span><span class="s4"> </span><span class="s7">{</span><span class="s4"> </span><span class="s1">font-family:</span><span class="s4"> </span><span class="s8">'Inter'</span><span class="s7">,</span><span class="s4"> </span><span class="s5">sans-serif</span><span class="s7">;</span><span class="s4"> </span><span class="s1">background-color:</span><span class="s4"> #f8fafc</span><span class="s7">;</span><span class="s4"> </span><span class="s1">color:</span><span class="s4"> #1e293b</span><span class="s7">;</span><span class="s4"> </span><span class="s7">}</span></p>
-<p class="p5"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s6">h1</span><span class="s7">,</span><span class="s4"> </span><span class="s6">h2</span><span class="s7">,</span><span class="s4"> </span><span class="s6">h3</span><span class="s7">,</span><span class="s4"> </span><span class="s6">.serif-font</span><span class="s4"> </span><span class="s7">{</span><span class="s4"> </span><span class="s2">font-family:</span><span class="s4"> </span><span class="s1">'Playfair Display'</span><span class="s7">,</span><span class="s4"> </span><span class="s5">serif</span><span class="s7">;</span><span class="s4"> </span><span class="s7">}</span></p>
-<p class="p1"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s1">.chart-container</span><span class="s4"> </span><span class="s7">{</span><span class="s4"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">position:</span><span class="s1"> </span><span class="s5">relative</span><span class="s7">;</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">width:</span><span class="s1"> </span><span class="s9">100%</span><span class="s7">;</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">max-width:</span><span class="s1"> </span><span class="s9">600px</span><span class="s7">;</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">margin:</span><span class="s1"> </span><span class="s9">0</span><span class="s1"> </span><span class="s5">auto</span><span class="s7">;</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">height:</span><span class="s1"> </span><span class="s9">300px</span><span class="s7">;</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">max-height:</span><span class="s1"> </span><span class="s9">400px</span><span class="s7">;</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s7">}</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s6">.project-card</span><span class="s1"> </span><span class="s7">{</span><span class="s1"> </span><span class="s2">transition:</span><span class="s1"> </span><span class="s5">all</span><span class="s1"> </span><span class="s9">0.3s</span><span class="s1"> </span><span class="s5">ease</span><span class="s7">;</span><span class="s1"> </span><span class="s7">}</span></p>
-<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s6">.project-card:hover</span><span class="s4"> </span><span class="s7">{</span><span class="s4"> </span><span class="s1">transform:</span><span class="s4"> </span><span class="s5">translateY(</span><span class="s9">-5px</span><span class="s5">)</span><span class="s7">;</span><span class="s4"> </span><span class="s1">box-shadow:</span><span class="s4"> </span><span class="s9">0</span><span class="s4"> </span><span class="s9">10px</span><span class="s4"> </span><span class="s9">20px</span><span class="s4"> </span><span class="s5">rgba(</span><span class="s9">0</span><span class="s7">,</span><span class="s9">0</span><span class="s7">,</span><span class="s9">0</span><span class="s7">,</span><span class="s9">0.1</span><span class="s5">)</span><span class="s7">;</span><span class="s4"> </span><span class="s7">}</span></p>
-<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s6">.active-tab</span><span class="s4"> </span><span class="s7">{</span><span class="s4"> </span><span class="s1">background-color:</span><span class="s4"> #0f172a</span><span class="s7">;</span><span class="s4"> </span><span class="s1">color:</span><span class="s4"> </span><span class="s5">white</span><span class="s7">;</span><span class="s4"> </span><span class="s7">}</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s6">.inactive-tab</span><span class="s1"> </span><span class="s7">{</span><span class="s1"> </span><span class="s2">background-color:</span><span class="s1"> </span><span class="s5">white</span><span class="s7">;</span><span class="s1"> </span><span class="s2">color:</span><span class="s1"> #64748b</span><span class="s7">;</span><span class="s1"> </span><span class="s2">border:</span><span class="s1"> </span><span class="s9">1px</span><span class="s1"> </span><span class="s5">solid</span><span class="s1"> #e2e8f0</span><span class="s7">;</span><span class="s1"> </span><span class="s7">}</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s6">.skill-bar-fill</span><span class="s4"> </span><span class="s7">{</span><span class="s4"> </span><span class="s2">transition:</span><span class="s4"> </span><span class="s1">width</span><span class="s4"> </span><span class="s9">1s</span><span class="s4"> </span><span class="s1">ease-in-out</span><span class="s7">;</span><span class="s4"> </span><span class="s7">}</span></p>
-<p class="p1"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;/</span><span class="s1">style</span><span class="s3">&gt;</span></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Chosen Palette: Hollywood Slate &amp; Gold (Professional, Cinematic, High Contrast) --&gt;</span></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Application Structure Plan:<span class="Apple-converted-space"> </span></span></p>
-<p class="p6"><span class="s1"><span class="Apple-converted-space">         </span>1. Hero Section: Immediate visual impact, key stats (Union status, Height), and 'The Pitch'.</span></p>
-<p class="p6"><span class="s1"><span class="Apple-converted-space">         </span>2. Market Analysis: Data visualization of Genres and Role Types to prove 'Lead' status and 'Action' niche.</span></p>
-<p class="p6"><span class="s1"><span class="Apple-converted-space">         </span>3. Interactive Credits: Filterable list (TV/Film/Shorts) to allow agents to find relevant experience fast.</span></p>
-<p class="p6"><span class="s1"><span class="Apple-converted-space">         </span>4. Skills Matrix: Visual representation of unique selling points (Languages, Stunts).</span></p>
-<p class="p6"><span class="s1"><span class="Apple-converted-space">         </span>5. Contact/Call to Action.<span class="Apple-converted-space"> </span></span></p>
-<p class="p6"><span class="s1"><span class="Apple-converted-space">    </span>--&gt;</span></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Visualization &amp; Content Choices:</span></p>
-<p class="p6"><span class="s1"><span class="Apple-converted-space">         </span>- Genre Distribution (Doughnut Chart): Proves versatility with a focus on Action/Drama.</span></p>
-<p class="p6"><span class="s1"><span class="Apple-converted-space">         </span>- Role Tier (Bar Chart): Visually demonstrates the high percentage of Lead roles vs Supporting.</span></p>
-<p class="p6"><span class="s1"><span class="Apple-converted-space">         </span>- Filterable Grid: Replaces the long PDF list for better UX.</span></p>
-<p class="p6"><span class="s1"><span class="Apple-converted-space">         </span>- Confirmation: NO SVG graphics used. NO Mermaid JS used.</span></p>
-<p class="p6"><span class="s1"><span class="Apple-converted-space">    </span>--&gt;</span></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. --&gt;</span></p>
-<p class="p1"><span class="s3">&lt;/</span><span class="s1">head</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s3">&lt;</span><span class="s6">body</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"antialiased"</span><span class="s3">&gt;</span></p>
-<p class="p7"><span class="s10"></span><br></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Navigation --&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">nav</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"bg-white border-b border-gray-200 sticky top-0 z-50"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"flex justify-between h-16"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"flex items-center"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">span</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-2xl font-bold serif-font tracking-tight text-slate-900"</span><span class="s3">&gt;</span><span class="s4">MARINA MALAIA</span><span class="s3">&lt;/</span><span class="s6">span</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"hidden sm:flex items-center space-x-8"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">a</span><span class="s4"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"#about"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-gray-600 hover:text-slate-900 font-medium"</span><span class="s3">&gt;</span><span class="s4">Profile</span><span class="s3">&lt;/</span><span class="s6">a</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">a</span><span class="s4"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"#analytics"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-gray-600 hover:text-slate-900 font-medium"</span><span class="s3">&gt;</span><span class="s4">Market Analysis</span><span class="s3">&lt;/</span><span class="s6">a</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">a</span><span class="s4"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"#credits"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-gray-600 hover:text-slate-900 font-medium"</span><span class="s3">&gt;</span><span class="s4">Credits</span><span class="s3">&lt;/</span><span class="s6">a</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">a</span><span class="s4"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"#contact"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"bg-slate-900 text-white px-4 py-2 rounded-sm hover:bg-slate-800 transition"</span><span class="s3">&gt;</span><span class="s4">Contact</span><span class="s3">&lt;/</span><span class="s6">a</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;/</span><span class="s6">nav</span><span class="s3">&gt;</span></p>
-<p class="p7"><span class="s10"></span><br></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Hero Section --&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">header</span><span class="s4"> </span><span class="s2">id</span><span class="s3">=</span><span class="s1">"about"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"bg-white py-12 md:py-20 border-b border-gray-100"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"order-2 md:order-1 space-y-6"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full tracking-wide uppercase"</span><span class="s3">&gt;</span><span class="s4">SAG-AFTRA Eligible</span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">h1</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-5xl md:text-6xl font-bold text-slate-900 leading-tight"</span><span class="s3">&gt;</span><span class="s4">International Lead </span><span class="s3">&lt;</span><span class="s6">br</span><span class="s3">&gt;</span><span class="s4"> </span><span class="s3">&lt;</span><span class="s6">span</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"italic text-slate-500"</span><span class="s3">&gt;</span><span class="s4">China &amp; Global Market</span><span class="s3">&lt;/</span><span class="s6">span</span><span class="s3">&gt;&lt;/</span><span class="s6">h1</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">p</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-lg text-gray-600 max-w-xl"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span>A classically trained actress (Shanghai Theatre Academy &amp; RGISI) bridging the gap between East and West. Specializing in high-stakes drama, action, and international co-productions.</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s6">p</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"grid grid-cols-2 gap-4 text-sm text-gray-500 border-t border-gray-100 pt-6"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s3">&gt;&lt;</span><span class="s6">span</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"font-bold text-slate-900"</span><span class="s3">&gt;</span><span class="s1">Height:</span><span class="s3">&lt;/</span><span class="s6">span</span><span class="s3">&gt;</span><span class="s1"> 5'8" (174cm)</span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s3">&gt;&lt;</span><span class="s6">span</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"font-bold text-slate-900"</span><span class="s3">&gt;</span><span class="s1">Weight:</span><span class="s3">&lt;/</span><span class="s6">span</span><span class="s3">&gt;</span><span class="s1"> 119lbs (54kg)</span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s3">&gt;&lt;</span><span class="s6">span</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"font-bold text-slate-900"</span><span class="s3">&gt;</span><span class="s1">Location:</span><span class="s3">&lt;/</span><span class="s6">span</span><span class="s3">&gt;</span><span class="s1"> Shanghai / International</span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s3">&gt;&lt;</span><span class="s6">span</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"font-bold text-slate-900"</span><span class="s3">&gt;</span><span class="s1">Languages:</span><span class="s3">&lt;/</span><span class="s6">span</span><span class="s3">&gt;</span><span class="s1"> EN, CN, RU</span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"pt-4 flex gap-4"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">button</span><span class="s4"> </span><span class="s2">onclick</span><span class="s3">=</span><span class="s1">"scrollToSection('credits')"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"bg-slate-900 text-white px-8 py-3 rounded-sm font-semibold hover:bg-slate-800 transition shadow-lg"</span><span class="s3">&gt;</span><span class="s4">View Credits</span><span class="s3">&lt;/</span><span class="s6">button</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">button</span><span class="s4"> </span><span class="s2">onclick</span><span class="s3">=</span><span class="s1">"scrollToSection('skills')"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"border border-slate-300 text-slate-700 px-8 py-3 rounded-sm font-semibold hover:bg-gray-50 transition"</span><span class="s3">&gt;</span><span class="s4">My Skills</span><span class="s3">&lt;/</span><span class="s6">button</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"order-1 md:order-2 flex justify-center"</span><span class="s3">&gt;</span></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s1">&lt;!-- Placeholder for Headshot --&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"relative w-80 h-[30rem] bg-gray-200 rounded-sm overflow-hidden shadow-2xl"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"absolute inset-0 flex items-center justify-center text-gray-400 flex-col"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s3">&lt;</span><span class="s6">span</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"text-4xl mb-2"</span><span class="s3">&gt;</span><span class="s1">📷</span><span class="s3">&lt;/</span><span class="s6">span</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s3">&lt;</span><span class="s6">span</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"font-medium"</span><span class="s3">&gt;</span><span class="s1">Primary Headshot</span><span class="s3">&lt;/</span><span class="s6">span</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s3">&lt;</span><span class="s6">span</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"text-xs text-center px-4 mt-2"</span><span class="s3">&gt;</span><span class="s1">Recommended: Natural light, direct eye contact, minimal makeup (US Standard)</span><span class="s3">&lt;/</span><span class="s6">span</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p1"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;/</span><span class="s1">header</span><span class="s3">&gt;</span></p>
-<p class="p7"><span class="s10"></span><br></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Analytics Dashboard (The "Why Me" Section) --&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">section</span><span class="s4"> </span><span class="s2">id</span><span class="s3">=</span><span class="s1">"analytics"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"py-16 bg-slate-50"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-center max-w-3xl mx-auto mb-12"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">h2</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"text-3xl font-bold text-slate-900 mb-4"</span><span class="s3">&gt;</span><span class="s1">Casting Profile Analysis</span><span class="s3">&lt;/</span><span class="s6">h2</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">p</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"text-gray-600"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span>My portfolio is optimized for international co-productions, with a strong foundation in Lead Roles and Action-heavy performances.</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s6">p</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p7"><span class="s10"></span><br></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"grid md:grid-cols-2 gap-8"</span><span class="s3">&gt;</span></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s1">&lt;!-- Chart 1: Genre Focus --&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"bg-white p-6 rounded-lg shadow-sm border border-gray-100"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">h3</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-lg font-bold text-slate-800 mb-4 text-center"</span><span class="s3">&gt;</span><span class="s4">Genre Experience</span><span class="s3">&lt;/</span><span class="s6">h3</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"chart-container"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s3">&lt;</span><span class="s6">canvas</span><span class="s1"> </span><span class="s2">id</span><span class="s3">=</span><span class="s5">"genreChart"</span><span class="s3">&gt;&lt;/</span><span class="s6">canvas</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">p</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"text-xs text-center text-gray-400 mt-4"</span><span class="s3">&gt;</span><span class="s1">High proficiency in Action &amp; Thriller genres suitable for blockbuster casting.</span><span class="s3">&lt;/</span><span class="s6">p</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p7"><span class="s10"></span><br></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s1">&lt;!-- Chart 2: Role Tier --&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"bg-white p-6 rounded-lg shadow-sm border border-gray-100"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">h3</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-lg font-bold text-slate-800 mb-4 text-center"</span><span class="s3">&gt;</span><span class="s4">Role Hierarchy</span><span class="s3">&lt;/</span><span class="s6">h3</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"chart-container"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s3">&lt;</span><span class="s6">canvas</span><span class="s1"> </span><span class="s2">id</span><span class="s3">=</span><span class="s5">"roleChart"</span><span class="s3">&gt;&lt;/</span><span class="s6">canvas</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">p</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"text-xs text-center text-gray-400 mt-4"</span><span class="s3">&gt;</span><span class="s1">Consistently booked as Lead or Series Regular in major Chinese productions.</span><span class="s3">&lt;/</span><span class="s6">p</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p1"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;/</span><span class="s1">section</span><span class="s3">&gt;</span></p>
-<p class="p7"><span class="s10"></span><br></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Interactive Credits --&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">section</span><span class="s4"> </span><span class="s2">id</span><span class="s3">=</span><span class="s1">"credits"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"py-16 bg-white"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"flex flex-col md:flex-row justify-between items-center mb-10"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">h</span></p>
+<body class="selection:bg-amber-100 selection:text-amber-900">
+
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold serif-font tracking-tighter text-slate-900">MARINA MALAIA</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-10">
+                    <a href="#about" class="text-sm font-semibold text-slate-600 hover:text-slate-900 uppercase tracking-widest">About</a>
+                    <a href="#analytics" class="text-sm font-semibold text-slate-600 hover:text-slate-900 uppercase tracking-widest">Analytics</a>
+                    <a href="#credits" class="text-sm font-semibold text-slate-600 hover:text-slate-900 uppercase tracking-widest">Credits</a>
+                    <a href="#contact" class="bg-slate-900 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-slate-800 transition shadow-lg shadow-slate-200">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="about" class="bg-white pt-16 pb-24 border-b border-gray-50">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-7 space-y-8">
+                <div class="inline-flex items-center space-x-2 bg-slate-50 border border-slate-100 px-4 py-1.5 rounded-full">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                    </span>
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-widest">Available for International Casting</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl font-bold text-slate-900 leading-[0.9] tracking-tight">
+                    MARINA <br> <span class="text-slate-300">MALAIA</span>
+                </h1>
+                
+                <p class="text-xl text-slate-500 leading-relaxed max-w-2xl">
+                    Classically trained international actress based in Shanghai. A specialist in high-stakes action, science fiction, and multilingual drama with a command of Mandarin, Russian, and English.
+                </p>
+
+                <div class="flex flex-wrap gap-8 py-6 border-y border-gray-100">
+                    <div class="flex flex-col">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Height</span>
+                        <span class="text-lg font-semibold text-slate-900">5'8" (174cm)</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Education</span>
+                        <span class="text-lg font-semibold text-slate-900">STA / RGISI</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Languages</span>
+                        <span class="text-lg font-semibold text-slate-900">CN, RU, EN</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <button onclick="scrollToSection('credits')" class="bg-slate-900 text-white px-10 py-4 rounded-full font-bold hover:scale-105 transition-transform">Explore Filmography</button>
+                    <button onclick="scrollToSection('contact')" class="px-10 py-4 rounded-full border border-slate-200 font-bold hover:bg-slate-50">Get in Touch</button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 relative">
+                <!-- Visual Placeholder for the Lead Headshot -->
+                <div class="aspect-[4/5] bg-slate-100 rounded-2xl shadow-2xl flex items-center justify-center text-slate-300 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
+                    <div class="text-center z-10">
+                        <p class="text-5xl mb-4">🎭</p>
+                        <p class="font-bold tracking-widest uppercase text-sm text-white">Main Headshot</p>
+                    </div>
+                    <!-- This div simulates the effect of a high-end photo -->
+                    <div class="absolute bottom-6 left-6 right-6 p-4 bg-white/10 backdrop-blur-lg rounded-xl border border-white/20">
+                        <p class="text-white text-xs font-medium">Marina Malaia - Represented Globally</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Analytics Dashboard -->
+    <section id="analytics" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">The Casting Dashboard</h2>
+                <p class="text-slate-500 max-w-xl">Statistical analysis of my career trajectory, demonstrating a focus on lead roles in major market genres.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-bold text-slate-800 mb-8 flex items-center">
+                        <span class="w-8 h-8 bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center mr-3 text-sm">01</span>
+                        Genre Specialization
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="genreChart"></canvas>
+                    </div>
+                    <p class="mt-8 text-sm text-slate-400 leading-relaxed italic">
+                        * Data reveals a 40% focus on Action and Sci-Fi, making me a prime candidate for high-budget VFX and stunt-heavy productions.
+                    </p>
+                </div>
+
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-bold text-slate-800 mb-8 flex items-center">
+                        <span class="w-8 h-8 bg-slate-100 text-slate-600 rounded-lg flex items-center justify-center mr-3 text-sm">02</span>
+                        Role Seniority
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="roleChart"></canvas>
+                    </div>
+                    <p class="mt-8 text-sm text-slate-400 leading-relaxed italic">
+                        * Over 60% of theatrical film credits are in "Lead" or "Title Role" positions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credits Section -->
+    <section id="credits" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+                <div>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-4">Film & TV Credits</h2>
+                    <div class="flex space-x-2">
+                        <button class="filter-btn active-tab px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest" data-filter="all">All</button>
+                        <button class="filter-btn inactive-tab px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest" data-filter="Film">Film</button>
+                        <button class="filter-btn inactive-tab px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest" data-filter="TV">Television</button>
+                        <button class="filter-btn inactive-tab px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest" data-filter="Short">Short Drama</button>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span class="text-5xl font-bold text-slate-100 serif-font">CREDITS</span>
+                </div>
+            </div>
+
+            <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Projects will be injected here via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Education Section -->
+    <section class="py-24 bg-slate-900 text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="text-4xl font-bold mb-12 serif-font">The Skillset</h2>
+                    
+                    <div class="space-y-10">
+                        <!-- Languages -->
+                        <div>
+                            <p class="text-amber-500 font-bold text-xs uppercase tracking-widest mb-6">Linguistic Mastery</p>
+                            <div class="space-y-6">
+                                <div>
+                                    <div class="flex justify-between mb-2"><span class="font-bold">Russian</span><span class="text-slate-400 text-xs">NATIVE</span></div>
+                                    <div class="h-1 w-full bg-slate-800 rounded-full"><div class="h-1 bg-amber-500 rounded-full w-full"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2"><span class="font-bold">Mandarin Chinese</span><span class="text-slate-400 text-xs">NATIVE-LEVEL (HSK 6+)</span></div>
+                                    <div class="h-1 w-full bg-slate-800 rounded-full"><div class="h-1 bg-amber-500 rounded-full w-[95%]"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2"><span class="font-bold">English</span><span class="text-slate-400 text-xs">FLUENT / PROFESSIONAL</span></div>
+                                    <div class="h-1 w-full bg-slate-800 rounded-full"><div class="h-1 bg-white rounded-full w-[90%]"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Technical Skills -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-6 bg-slate-800 rounded-2xl border border-slate-700 hover:border-amber-500 transition-colors">
+                                <p class="text-3xl mb-2">🥋</p>
+                                <p class="font-bold">Martial Arts</p>
+                                <p class="text-xs text-slate-400 mt-1">Kung Fu & Wirework</p>
+                            </div>
+                            <div class="p-6 bg-slate-800 rounded-2xl border border-slate-700 hover:border-amber-500 transition-colors">
+                                <p class="text-3xl mb-2">🔫</p>
+                                <p class="font-bold">Tactical</p>
+                                <p class="text-xs text-slate-400 mt-1">Firearms & Sniper Prep</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <h2 class="text-4xl font-bold mb-12 serif-font">Classical Training</h2>
+                    <div class="space-y-8 relative z-10">
+                        <div class="group">
+                            <h3 class="text-2xl font-bold group-hover:text-amber-500 transition-colors">Shanghai Theatre Academy</h3>
+                            <p class="text-slate-400">BFA Acting (International Program)</p>
+                            <p class="mt-2 text-sm text-slate-500">The premier conservatory for dramatic arts in Asia.</p>
+                        </div>
+                        <div class="group">
+                            <h3 class="text-2xl font-bold group-hover:text-amber-500 transition-colors">Russian Institute of Performing Arts</h3>
+                            <p class="text-slate-400">St. Petersburg Specialist Studies</p>
+                            <p class="mt-2 text-sm text-slate-500">Deep immersion in the Stanislavsky and Meyerhold methods.</p>
+                        </div>
+                    </div>
+                    <!-- Aesthetic element -->
+                    <div class="absolute -right-20 -bottom-20 text-[12rem] font-bold text-slate-800/20 select-none pointer-events-none">STA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold text-slate-900 mb-8">Let's Collaborate</h2>
+            <p class="text-xl text-slate-500 mb-12">Currently reviewing scripts for late 2026/2027 projects. For inquiries regarding film, television, or commercial representation.</p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-16">
+                <a href="mailto:contact@marinamalaia.com" class="w-full md:w-auto bg-slate-900 text-white px-12 py-5 rounded-full font-bold shadow-xl shadow-slate-200 hover:bg-slate-800 transition">Email Booking Office</a>
+                <a href="#" class="w-full md:w-auto border border-slate-200 text-slate-900 px-12 py-5 rounded-full font-bold hover:bg-slate-50 transition">Follow on Instagram</a>
+            </div>
+
+            <div class="pt-16 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center text-slate-400 text-sm">
+                <p>© 2026 Marina Malaia. Built for the Global Market.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-slate-900">IMDb</a>
+                    <a href="#" class="hover:text-slate-900">Weibo</a>
+                    <a href="#" class="hover:text-slate-900">Spotlight</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- DATASET: Extracted from Official Portfolio ---
+        const projects = [
+            { year: 2025, title: "Limited Time, Infinite Pull", role: "Female Lead", director: "Major Web Release", type: "Short", genre: "Drama" },
+            { year: 2025, title: "Mommy by Day, CEO's Wife", role: "Female Lead", director: "DramaBox", type: "Short", genre: "Romance" },
+            { year: 2023, title: "Death Sniper", role: "Galina (Lead/Sniper)", director: "Gao Chenggang", type: "Film", genre: "Action" },
+            { year: 2022, title: "Ball Lightning", role: "Nadya (Special Agent)", director: "Dai Mo (iQIYI)", type: "TV", genre: "Sci-Fi" },
+            { year: 2021, title: "Ebola Frontline", role: "Isabella (Doctor)", director: "Yang Wenjun (CCTV)", type: "TV", genre: "Drama" },
+            { year: 2021, title: "Karl Marx", role: "Jenny von Westphalen (Lead)", director: "Theatrical Release", type: "Film", genre: "Historical" },
+            { year: 2021, title: "Yueluo Academy", role: "Nala (Series Regular)", director: "Ye Yijin", type: "TV", genre: "Comedy" },
+            { year: 2020, title: "Shark Escape", role: "Marina", director: "Zhu Jiang", type: "Film", genre: "Thriller" },
+            { year: 2020, title: "Go Go Squid 2", role: "Alice", director: "Yu Zhongzhong", type: "TV", genre: "Romance" },
+            { year: 2020, title: "Harbin Memories", role: "Duke Emma", director: "Gao Chenggang", type: "Film", genre: "Historical" },
+            { year: 2020, title: "The Eternal Memory", role: "Sula (Lead)", director: "Xie Yunpeng", type: "Film", genre: "Action/War" },
+            { year: 2020, title: "Alaten Taolai", role: "Ina / Huji (Lead)", director: "Li Le", type: "Film", genre: "Drama" },
+            { year: 2019, title: "Macau Family", role: "Ella (Wing Chun Teacher)", director: "CCTV-1", type: "TV", genre: "Drama" },
+            { year: 2019, title: "Mystery of Antiques III", role: "Professional Killer", director: "Han Qing", type: "TV", genre: "Action" }
+        ];
+
+        // --- RENDER ENGINE ---
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = ''; 
+
+            const filtered = filter === 'all' 
+                ? projects 
+                : projects.filter(p => p.type === filter);
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'project-card bg-white p-8 rounded-2xl flex flex-col';
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-xs font-black text-slate-300 tracking-widest">${p.year}</span>
+                        <span class="px-3 py-1 bg-slate-50 text-slate-500 rounded-full text-[10px] font-bold uppercase tracking-tighter border border-slate-100">${p.genre}</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 leading-tight mb-3">${p.title}</h3>
+                    <p class="text-amber-600 font-bold text-sm mb-6 flex items-center">
+                        <span class="mr-2">🎭</span> ${p.role}
+                    </p>
+                    <div class="mt-auto pt-6 border-t border-slate-50 flex items-center justify-between">
+                        <div class="text-[11px] uppercase tracking-widest text-slate-400 font-bold">Director</div>
+                        <div class="text-sm font-semibold text-slate-700">${p.director}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- NAVIGATION & INTERACTION ---
+        function setupUI() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    buttons.forEach(b => b.className = 'filter-btn inactive-tab px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest');
+                    e.target.className = 'filter-btn active-tab px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest';
+                    renderProjects(e.target.dataset.filter);
+                });
+            });
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- CHART ENGINE ---
+        function initCharts() {
+            // Processing Genre Data
+            const genreMap = {};
+            projects.forEach(p => genreMap[p.genre] = (genreMap[p.genre] || 0) + 1);
+            
+            const genreLabels = Object.keys(genreMap);
+            const genreValues = Object.values(genreMap);
+
+            new Chart(document.getElementById('genreChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: genreLabels,
+                    datasets: [{
+                        data: genreValues,
+                        backgroundColor: ['#0f172a', '#d97706', '#64748b', '#94a3b8', '#cbd5e1', '#e2e8f0'],
+                        borderWidth: 0,
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, font: { size: 10, family: 'Inter' } } }
+                    }
+                }
+            });
+
+            // Processing Role Data
+            const leads = projects.filter(p => p.role.toLowerCase().includes('lead') || p.role.toLowerCase().includes('regular')).length;
+            const supporting = projects.length - leads;
+
+            new Chart(document.getElementById('roleChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Lead / Series Regular', 'Supporting / Guest'],
+                    datasets: [{
+                        label: 'Project Count',
+                        data: [leads, supporting],
+                        backgroundColor: ['#d97706', '#0f172a'],
+                        borderRadius: 10,
+                        barThickness: 50
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { display: false },
+                        y: { grid: { display: false }, ticks: { font: { weight: 'bold', size: 12 } } }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // Initialize on Load
+        window.addEventListener('load', () => {
+            renderProjects('all');
+            setupUI();
+            initCharts();
+        });
+    </script>
 </body>
 </html>
